@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>roscripts — add a script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .admin-wrap { padding: 46px 0 90px; max-width: 900px; }
+  .admin-head h1 { font-family: var(--font-display); font-size: 30px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .admin-head p { color: var(--text-dim); max-width: 60ch; margin: 0 0 30px; font-size: 14.5px; }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .field input, .field textarea {
+    width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; color: var(--text); font-family: var(--font-body); font-size: 14px;
+  }
+  .field textarea { font-family: var(--font-mono); font-size: 12.5px; resize: vertical; min-height: 70px; }
+  .field input:focus, .field textarea:focus { border-color: var(--accent); outline: none; }
+  .field-row { display: flex; gap: 12px; }
+  .field-row .field { flex: 1; }
+  .checkbox-field { display: flex; align-items: center; gap: 8px; }
+  .checkbox-field input { width: auto; }
+  .checkbox-field label { margin: 0; text-transform: none; font-size: 13px; color: var(--text-dim); }
+
+  .output-box { position: sticky; top: 90px; }
+  .output-box h2 { font-family: var(--font-mono); font-size: 13px; color: var(--text-dim); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  pre#jsonOut {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; font-family: var(--font-mono); font-size: 12px; color: var(--accent-2);
+    white-space: pre-wrap; word-break: break-word; max-height: 340px; overflow-y: auto; margin: 0 0 12px;
+  }
+  .steps { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 10px; padding: 16px 18px; margin-top: 26px; }
+  .steps h2 { font-family: var(--font-mono); font-size: 13px; color: var(--accent-2); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .steps ol { margin: 0; padding-left: 20px; color: var(--text-dim); font-size: 13.5px; line-height: 1.9; }
+  .steps code { background: var(--surface-2); padding: 2px 6px; border-radius: 5px; font-family: var(--font-mono); font-size: 12px; color: var(--text); }
+  @media (max-width: 780px) { .admin-grid { grid-template-columns: 1fr; } .output-box { position: static; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="bracket">[</span>roscripts<span class="caret">_</span><span class="bracket">]</span></a>
+    <nav class="nav">
+      <a href="index.html">← Back to library</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap admin-wrap">
+  <div class="admin-head">
+    <h1>Add a script</h1>
+    <p>This page only <em>generates</em> the JSON for a new script — it doesn't publish anything by itself. Fill in the form, copy the result, and paste it into <code>data/scripts.json</code> in your GitHub repo. Since only you can push to the repo, this is effectively your private "admin panel" with no login system needed.</p>
+  </div>
+
+  <div class="admin-grid">
+    <form id="scriptForm" onsubmit="return false;">
+      <div class="field-row">
+        <div class="field">
+          <label for="fName">Script name</label>
+          <input id="fName" type="text" placeholder="Universal ESP" required>
+        </div>
+        <div class="field">
+          <label for="fGame">Game</label>
+          <input id="fGame" type="text" placeholder="Universal" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fDesc">Description</label>
+        <textarea id="fDesc" placeholder="What does it do? Keep it to 1-2 sentences." required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="fTags">Tags (comma separated)</label>
+        <input id="fTags" type="text" placeholder="esp, universal, visuals">
+      </div>
+
+      <div class="field">
+        <label for="fCode">Script code / loadstring</label>
+        <textarea id="fCode" placeholder='loadstring(game:HttpGet("https://raw.githubusercontent.com/..."))()' required></textarea>
+      </div>
+
+      <div class="field checkbox-field">
+        <input id="fVerified" type="checkbox" checked>
+        <label for="fVerified">Mark as verified working</label>
+      </div>
+    </form>
+
+    <div class="output-box">
+      <h2>Generated entry</h2>
+      <pre id="jsonOut">// fill out the form to preview the JSON entry</pre>
+      <button class="copy-btn" id="copyJsonBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span class="copy-label">Copy JSON</span>
+      </button>
+
+      <div class="steps">
+        <h2>How to publish it</h2>
+        <ol>
+          <li>Copy the JSON block above.</li>
+          <li>Open <code>data/scripts.json</code> in your GitHub repo (or your local clone).</li>
+          <li>Paste it in as a new object inside the array, separated by a comma.</li>
+          <li>Commit and push to <code>main</code>.</li>
+          <li>GitHub Pages rebuilds automatically — the site updates for everyone in a minute or two.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const fields = ["fName","fGame","fDesc","fTags","fCode","fVerified"].map(id => document.getElementById(id));
+const jsonOut = document.getElementById("jsonOut");
+const copyBtn = document.getElementById("copyJsonBtn");
+
+function slugify(str) {
+  return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function buildEntry() {
+  const name = document.getElementById("fName").value.trim();
+  const game = document.getElementById("fGame").value.trim();
+  const desc = document.getElementById("fDesc").value.trim();
+  const tags = document.getElementById("fTags").value.split(",").map(t => t.trim()).filter(Boolean);
+  const code = document.getElementById("fCode").value.trim();
+  const verified = document.getElementById("fVerified").checked;
+
+  if (!name || !game || !desc || !code) return null;
+
+  return {
+    id: slugify(name) || "new-script",
+    name, game, description: desc, tags, verified,
+    updated: todayISO(),
+    code
+  };
+}
+
+function refresh() {
+  const entry = buildEntry();
+  if (!entry) {
+    jsonOut.textContent = "// fill out the form to preview the JSON entry";
+    return;
+  }
+  jsonOut.textContent = JSON.stringify(entry, null, 2) + ",";
+}
+
+fields.forEach(f => f.addEventListener("input", refresh));
+
+copyBtn.addEventListener("click", async () => {
+  const text = jsonOut.textContent;
+  if (text.startsWith("//")) return;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  const label = copyBtn.querySelector(".copy-label");
+  const original = label.textContent;
+  copyBtn.classList.add("copied");
+  label.textContent = "Copied ✓";
+  setTimeout(() => { copyBtn.classList.remove("copied"); label.textContent = original; }, 1600);
+});
+</script>
+</body>
+</html>

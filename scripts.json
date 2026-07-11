@@ -1,0 +1,62 @@
+[
+  {
+    "id": "universal-esp",
+    "name": "Universal ESP",
+    "game": "Universal",
+    "description": "Box, name and distance ESP that works in almost any game. Toggle team-check and max render distance from an in-game menu.",
+    "tags": ["esp", "universal", "visuals"],
+    "verified": true,
+    "updated": "2026-06-14",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/yourname/roscripts/main/raw/universal-esp.lua\"))()"
+  },
+  {
+    "id": "blade-ball-aimlock",
+    "name": "Blade Ball Auto Parry",
+    "game": "Blade Ball",
+    "description": "Reaction-perfect auto parry with adjustable timing offset so it doesn't look instant. Includes a predictive aim assist toggle.",
+    "tags": ["auto-parry", "combat"],
+    "verified": true,
+    "updated": "2026-07-02",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/yourname/roscripts/main/raw/blade-ball-parry.lua\"))()"
+  },
+  {
+    "id": "brookhaven-menu",
+    "name": "Brookhaven RP Menu",
+    "game": "Brookhaven RP",
+    "description": "Speed, noclip, teleport-to-player and a car spawner list bundled into one lightweight menu.",
+    "tags": ["menu", "movement", "fun"],
+    "verified": false,
+    "updated": "2026-05-28",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/yourname/roscripts/main/raw/brookhaven-menu.lua\"))()"
+  },
+  {
+    "id": "doors-fullbright",
+    "name": "DOORS Full Bright + Entity Alerts",
+    "game": "DOORS",
+    "description": "Removes fog and darkness, and pops a screen alert with distance whenever a hunting entity is near.",
+    "tags": ["visuals", "alerts"],
+    "verified": true,
+    "updated": "2026-06-30",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/yourname/roscripts/main/raw/doors-fullbright.lua\"))()"
+  },
+  {
+    "id": "pet-sim-autofarm",
+    "name": "Pet Sim 99 Autofarm",
+    "game": "Pet Simulator 99",
+    "description": "Autofarms coins and gems, auto-hatches eggs, and auto-sells breakables while you're away.",
+    "tags": ["autofarm", "afk"],
+    "verified": true,
+    "updated": "2026-07-05",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/yourname/roscripts/main/raw/petsim-autofarm.lua\"))()"
+  },
+  {
+    "id": "bee-swarm-gui",
+    "name": "Bee Swarm Simulator GUI",
+    "game": "Bee Swarm Simulator",
+    "description": "Autocollect, auto-quest turn-in and a field teleport list, all wrapped in a draggable window.",
+    "tags": ["gui", "autofarm", "quests"],
+    "verified": false,
+    "updated": "2026-04-19",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/yourname/roscripts/main/raw/beeswarm-gui.lua\"))()"
+  }
+]
